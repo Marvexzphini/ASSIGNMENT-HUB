@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Hub</title>
+    <style>:root {
+    --primary: #1e3a8a;
+    --primary-hover: #1e40af;
+    --accent: #2563eb;
+    --pencil-color: #f59e0b;
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.wrapper {
+    width: 100%;
+    max-width: 480px;
+    padding: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 35px 28px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.brand-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header-title-container {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.header-title-container h1 {
+    font-size: 24px;
+    color: var(--primary);
+    margin: 0;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.pencil-icon {
+    display: inline-block;
+    font-size: 24px;
+    margin-left: 4px;
+    transform-origin: bottom left;
+    animation: pencil-scratch 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes pencil-scratch {
+    0% { transform: rotate(0deg) translate(0, 0); }
+    25% { transform: rotate(-18deg) translate(-6px, -2px); }
+    50% { transform: rotate(12deg) translate(4px, 2px); }
+    75% { transform: rotate(-15deg) translate(-4px, -1px); }
+    100% { transform: rotate(8deg) translate(2px, -3px); }
+}
+
+.scratch-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--pencil-color));
+    border-radius: 4px;
+    animation: scratch-draw 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes scratch-draw {
+    0% { width: 15%; opacity: 0.4; }
+    100% { width: 100%; opacity: 1; }
+}
+
+.brand-header p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    margin-bottom: 0;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text-main);
+    background-color: #fff;
+    transition: all 0.2s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: var(--primary);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="card">
+            
+            <div class="brand-header">
+                <div class="header-title-container">
+                    <h1>Assignment Hub</h1>
+                    <span class="pencil-icon">✏️</span>
+                    <div class="scratch-line"></div>
+                </div>
+                <p>We do your assignment at the best rate of ₦500 per assignment</p>
+            </div>
+            
+            <!-- Pure Front-End Form handled by JavaScript -->
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Matriculation Number</label>
+                    <input type="text" id="matricNumber" placeholder="e.g. 2024/0398" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+                    <input type="text" id="department" placeholder="e.g. Computer Science" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Faculty</label>
+                    <input type="text" id="faculty" placeholder="e.g. Computing and Information Sciences" required>
+                </div>
+                
+                <!-- Client WhatsApp Number Field with Number-Only Validation -->
+                <div class="form-group">
+                    <label>Your WhatsApp Number (For Soft Copy Delivery)</label>
+                    <input type="tel" id="clientPhone" placeholder="e.g. 08012345678" pattern="[0-9]+" title="Please enter numbers only (no letters)" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Course Code / Title</label>
+                    <input type="text" id="courseTitle" placeholder="e.g. CSC 201 Project" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Detailed Instructions</label>
+                    <textarea id="instructions" placeholder="Paste your questions or details here..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Delivery Format</label>
+                    <select id="deliveryFormat" required>
+                        <option value="Digital Soft Copy">Digital Soft Copy (PDF/Doc)</option>
+                        <option value="Physical Printout">Physical Printout</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Deadline (Hours Needed)</label>
+                    <input type="number" id="deadline" min="1" placeholder="e.g. 12" required>
+                </div>
+
+                <!-- Notice Note -->
+                <p style="font-size: 12px; color: #64748b; text-align: center; margin-bottom: 15px;">
+                    ⚠️ Your completed soft copy assignment will be sent to the WhatsApp number you provided above. Click below to submit!
+                </p>
+
+                <button type="submit" class="btn-submit">Send Order to WhatsApp 🚀</button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Front-End JavaScript using safe window.open -->
+    <script>
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Gather values from inputs
+            const name = document.getElementById('fullName').value;
+            const matric = document.getElementById('matricNumber').value;
+            const dept = document.getElementById('department').value;
+            const faculty = document.getElementById('faculty').value;
+            const clientPhone = document.getElementById('clientPhone').value;
+            const course = document.getElementById('courseTitle').value;
+            const instructions = document.getElementById('instructions').value;
+            const format = document.getElementById('deliveryFormat').value;
+            const deadline = document.getElementById('deadline').value;
+
+            // Your business WhatsApp phone number
+            const myPhoneNumber = "2347046995623"; 
+
+            // Format the message text including all new school credentials
+            const text = `*New Assignment Order!*\n\n*Name:* ${name}\n*Matric No:* ${matric}\n*Department:* ${dept}\n*Faculty:* ${faculty}\n*Client WhatsApp:* ${clientPhone}\n*Course:* ${course}\n*Instructions:* ${instructions}\n*Format:* ${format}\n*Deadline:* ${deadline} hours`;
+
+            // Encode the message for the URL
+            const encodedText = encodeURIComponent(text);
+
+            // Open via a standard http URL in a new browser tab/window safely
+            window.open(`https://wa.me/${myPhoneNumber}?text=${encodedText}`, '_blank');
+        });
+    </script>
+</body>
+</html>
